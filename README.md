@@ -6,7 +6,7 @@
 **27 kabupaten/kota Jawa Barat · 2020–2025**
 
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
-![Streamlit](https://img.shields.io/badge/Streamlit-1.40%2B-FF4B4B?logo=streamlit&logoColor=white)
+![Streamlit](https://img.shields.io/badge/Streamlit-1.52%2B-FF4B4B?logo=streamlit&logoColor=white)
 ![Plotly](https://img.shields.io/badge/Plotly-5.24%2B-3F4F75?logo=plotly&logoColor=white)
 ![Data](https://img.shields.io/badge/Data-BPS%20Jawa%20Barat-0F766E)
 
@@ -134,14 +134,20 @@ Edit `app.py` atau ganti file data, lalu `git push`. Aplikasi di Community Cloud
 
 ```
 streamlit_ipm_p2/
-├── app.py                              # Seluruh aplikasi (data, perhitungan, tampilan)
-├── requirements.txt                    # Dependensi Python
+├── app.py                              # Tampilan dashboard Streamlit (hanya tampilan & perhitungan ringan)
+├── requirements.txt                    # Dependensi dashboard
 ├── README.md                           # Dokumen ini
-├── .streamlit/
-│   └── config.toml                     # Tema (warna, latar, font)
-└── data/
-    └── master_ipm_p2_jabar.csv  # Data master (162 baris × 18 kolom)
+├── .streamlit/config.toml              # Tema (opsional)
+├── data/                               # Satu-satunya folder data (dipakai notebook dan dashboard)
+│   ├── bps-od_…indeks_pmbngnn_manusia…csv      # data mentah IPM (BPS/Open Data Jabar)
+│   ├── bps-od_…indeks_keparahan_kemiskinan…csv # data mentah P2
+│   └── master_ipm_p2_jabar.csv         # data master (162 baris × 18 kolom), keluaran notebook
+└── notebook/
+    ├── pengolahan_data_ipm_p2.ipynb    # merge, EDA, prapemrosesan, korelasi, ekspor grafik
+    └── hasil/                          # grafik & tabel korelasi (dibuat ulang saat notebook dijalankan)
 ```
+
+> 📓 Notebook ada di folder `notebook/`. Untuk menjalankannya dari repo ini, ubah `DATA_DIR` menjadi `"../data"`.
 
 ---
 
@@ -167,14 +173,14 @@ streamlit_ipm_p2/
 | `rank_p2` | Peringkat P2 (1 = paling parah) |
 | `ipm_rata2_kabkota`, `p2_rata2_kabkota` | Rata-rata sederhana 27 kab/kota pada tahun itu |
 | `ipm_rata2_kabkota_yoy`, `p2_rata2_kabkota_yoy` | Perubahan rata-rata kab/kota dari tahun sebelumnya (2025: IPM **+0,83**) |
-| `status_wilayah` | `Unggul` / `Waspada kemiskinan` / `Kejar IPM` / `Tertinggal ganda` (pada 2025 ada **11** wilayah ini; di dashboard ditampilkan sebagai **Prioritas Utama**) |
+| `status_wilayah` | `Unggul` / `Waspada kemiskinan` / `Kejar IPM` / `Tertinggal ganda` (di dashboard, `Kejar IPM` ditampilkan sebagai **Berkembang** dan `Tertinggal ganda` sebagai **Prioritas Utama**; pada 2025 ada **11** wilayah Prioritas Utama) |
 | `koordinat` | `"lat,lon"` dalam satu teks; dipisah otomatis oleh aplikasi |
 
 </details>
 
 ### Memperbarui data
 
-Timpa `data/master_ipm_p2_jabar.csv` (18 kolom, hasil notebook `pengolahan_data_ipm_p2.ipynb`) dengan file baru yang **nama kolomnya sama**. Tahun baru akan muncul otomatis di filter. Jika file tidak ditemukan, aplikasi menampilkan tombol unggah CSV.
+Timpa `data/master_ipm_p2_jabar.csv` (18 kolom, hasil `notebook/pengolahan_data_ipm_p2.ipynb`) dengan file baru yang **nama kolomnya sama**. Tahun baru akan muncul otomatis di filter. Jika file tidak ditemukan, aplikasi menampilkan tombol unggah CSV.
 
 > ℹ️ Pemeriksaan otomatis mengharapkan 162 baris dan 27 wilayah per tahun. Jika Anda menambah tahun, ubah angka 162 di fungsi `validate()` di `app.py`.
 
@@ -195,7 +201,7 @@ Timpa `data/master_ipm_p2_jabar.csv` (18 kolom, hasil notebook `pengolahan_data_
 |---|---|:---:|
 | **Unggul** | IPM ≥ rata-rata **dan** P2 ≤ rata-rata | 🟢 |
 | **Waspada kemiskinan** | IPM ≥ rata-rata **dan** P2 > rata-rata | 🟠 |
-| **Kejar IPM** | IPM < rata-rata **dan** P2 ≤ rata-rata | 🔵 |
+| **Berkembang** *(di data: `Kejar IPM`)* | IPM < rata-rata **dan** P2 ≤ rata-rata | 🔵 |
 | **Prioritas Utama** *(di data: `Tertinggal ganda`)* | IPM < rata-rata **dan** P2 > rata-rata | 🔴 |
 
 > ⚠️ **Korelasi bukan sebab-akibat.** IPM dan P2 bisa sama-sama dipengaruhi faktor lain seperti urbanisasi, struktur ekonomi, atau akses layanan. Dengan hanya 27 wilayah, satu-dua wilayah ekstrem dapat menggeser nilai r.
@@ -221,7 +227,7 @@ STATUS_COLORS = { ... }      # warna tiap status wilayah
 | Gaya kartu, hero, font | blok `<style>` di awal `app.py` (isi dashboard: *Plus Jakarta Sans*; judul utama: *Fraunces* serif; variabel `FONT`) |
 | Teks pengantar & kesimpulan | blok "Pengantar & panduan baca" dan "Kesimpulan & sorotan utama" di `app.py` (angka dihitung otomatis dari data) |
 | Teks tooltip `?` pada kartu KPI | variabel `HELP_IPM`, `HELP_P2`, `HELP_R` |
-| Batas status wilayah | notebook `pengolahan_data_ipm_p2.ipynb` (kolom `status_wilayah`) |
+| Batas status wilayah | `notebook/pengolahan_data_ipm_p2.ipynb` (kolom `status_wilayah`) |
 | Batas kekuatan korelasi | fungsi `strength()` |
 | Gaya peta dasar | `map=dict(style="carto-positron", ...)`; bisa diganti `"carto-darkmatter"` atau `"open-street-map"` |
 
@@ -232,7 +238,7 @@ STATUS_COLORS = { ... }      # warna tiap status wilayah
 <details>
 <summary><b><code>AttributeError: module 'streamlit' has no attribute 'segmented_control'</code></b></summary>
 
-Versi Streamlit terlalu lama. Perbarui dengan `pip install -U "streamlit>=1.40"`.
+Versi Streamlit terlalu lama. Perbarui dengan `pip install -U "streamlit>=1.52"`.
 </details>
 
 <details>
