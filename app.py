@@ -7,7 +7,6 @@ Jalankan:  streamlit run app.py
 """
 from __future__ import annotations
 
-import math
 from pathlib import Path
 
 import numpy as np
@@ -25,7 +24,7 @@ st.set_page_config(
     initial_sidebar_state="auto",
 )
 
-# Data master dicari di folder `dataset/` (sejajar dengan folder dashboard dan notebook),
+# Data master dicari di folder `data/` (sejajar dengan folder dashboard dan notebook),
 # lalu di `data/` di dalam folder aplikasi (untuk deploy di Streamlit Cloud).
 _HERE = Path(__file__).resolve().parent
 _CANDIDATES = [
@@ -199,7 +198,7 @@ if DATA_PATH.exists():
 else:
     up = st.file_uploader("Unggah master_ipm_p2_jabar.csv", type="csv")
     if up is None:
-        st.info("File data tidak ditemukan di folder `dataset/`. Unggah CSV untuk melanjutkan.")
+        st.info("File data tidak ditemukan di folder `data/`. Unggah CSV untuk melanjutkan.")
         st.stop()
     df = load_data(up)
 
@@ -236,13 +235,12 @@ def strength(r: float) -> str:
 
 
 def p_korelasi(r: float, n: int) -> float:
-    """p-value dua sisi untuk H0: rho = 0, pendekatan Fisher z (tanpa scipy)."""
-    return math.erfc(abs(math.atanh(r)) * math.sqrt(n - 3) / math.sqrt(2))
-
-
-def p_beda_korelasi(r1: float, r2: float, n: int) -> float:
-    """p-value dua sisi untuk beda dua korelasi (Fisher z, dianggap independen)."""
-    return math.erfc(abs(math.atanh(r2) - math.atanh(r1)) / math.sqrt(2 / (n - 3)) / math.sqrt(2))
+    """Nilai p dua sisi korelasi Pearson, setara uji t dengan derajat bebas n - 2 (tanpa scipy)."""
+    langkah = 200_000
+    x = (np.arange(langkah) + 0.5) / langkah
+    a = abs(r)
+    ekor = np.mean((1 - (a + (1 - a) * x) ** 2) ** ((n - 4) / 2)) * (1 - a)
+    return float(ekor / np.mean((1 - x ** 2) ** ((n - 4) / 2)))
 
 
 def erat(r: float) -> str:
@@ -769,7 +767,6 @@ def page_analisis():
         z = summ.iloc[-1]
         d_ = abs(z.r) - abs(r0.r)
         kata = "lebih erat" if d_ > 0.02 else "lebih longgar" if d_ < -0.02 else "hampir sama"
-        beda_sig = p_beda_korelasi(r0.r, z.r, int(S.n)) < 0.05
         baris = [
             (f"Awal ({YEARS[0]})", fx(r0.r), strength(r0.r).capitalize()),
             (f"Akhir ({YEARS[-1]})", fx(z.r), f"{strength(z.r).capitalize()}, {kata} dibanding {YEARS[0]}"),
@@ -780,8 +777,8 @@ def page_analisis():
             f'<div class="mini"><div class="k">{k}</div><div class="v">{v}</div><div class="s">{t}</div></div>' for k, v, t in baris
         ), unsafe_allow_html=True)
         arah_ubah = {"lebih erat": "makin erat", "lebih longgar": "makin longgar", "hampir sama": "hampir tidak berubah"}[kata]
-        catatan_ubah = (f"Kaitannya terlihat {arah_ubah}, dan perubahannya cukup kuat secara statistik (taraf 5%)." if beda_sig else
-                        f"Kaitannya terlihat {arah_ubah}, tetapi belum cukup bukti bahwa perubahannya nyata, karena datanya hanya {N_WIL} wilayah.")
+        catatan_ubah = (f"Kaitannya terlihat {arah_ubah}, tetapi belum cukup bukti bahwa perubahannya nyata, "
+                        f"karena datanya hanya {N_WIL} wilayah.")
         st.markdown(f'<div class="note">{catatan_ubah}</div>', unsafe_allow_html=True)
 
     next_step("Tadi kita membandingkan satu wilayah dengan wilayah lain di tahun yang sama. Sekarang, apakah tiap wilayah "
@@ -976,9 +973,7 @@ diolah menjadi file <i>master_ipm_p2_jabar.csv</i> ({len(df)} baris, {df['kode_k
 <b>P2</b> menggambarkan ketimpangan pengeluaran di antara penduduk miskin. Makin tinggi nilainya, makin parah kondisi kemiskinan.<br>
 <b>Rata-rata 27 kab/kota</b> adalah rata-rata sederhana (tidak dibobot jumlah penduduk), jadi <b>bukan angka resmi</b> IPM/P2 Provinsi Jawa Barat.<br>
 <b>Skor kaitan</b> dihitung dengan korelasi Pearson antar 27 kab/kota per tahun; garis arah umum adalah regresi linear sederhana.
-Uji signifikansi memakai pendekatan Fisher z (taraf 5%). Pola negatif juga terlihat dengan korelasi Spearman (berbasis peringkat), jadi temuan
-tidak hanya bergantung pada Pearson; ini bukan bukti bahwa pencilan tidak berpengaruh sama sekali. Uji beda korelasi antartahun memperlakukan
-kedua tahun sebagai sampel terpisah, padahal wilayahnya sama, sehingga hasilnya hanya perkiraan.<br>
+Signifikansi korelasi diuji dengan uji t (taraf 5%).<br>
 <b>Antarwilayah vs dalam wilayah.</b> Korelasi membandingkan wilayah satu dengan lainnya pada tahun yang sama. Ini tidak menunjukkan bahwa
 kenaikan IPM di suatu wilayah dari waktu ke waktu pasti diikuti penurunan P2 di wilayah itu.<br>
 <b>Warna.</b> Biru = IPM dan ungu = P2 (indikator). Hijau = lebih baik/membaik, merah bata = lebih buruk/memburuk. Kuning tua dan biru keabuan hanya untuk status Waspada kemiskinan dan Berkembang.<br>

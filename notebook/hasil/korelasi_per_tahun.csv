@@ -1,7 +1,7 @@
-﻿tahun,n,pearson_r,pearson_p,signifikan_pearson,spearman_rho,spearman_p,signifikan_spearman,kekuatan_pearson
-2020,27,-0.264,0.1828,Tidak,-0.171,0.3933,Tidak,lemah
-2021,27,-0.388,0.0458,Ya,-0.386,0.0467,Ya,lemah
-2022,27,-0.415,0.0315,Ya,-0.343,0.0799,Tidak,sedang
-2023,27,-0.578,0.0016,Ya,-0.526,0.0048,Ya,sedang
-2024,27,-0.528,0.0046,Ya,-0.482,0.011,Ya,sedang
-2025,27,-0.653,0.0002,Ya,-0.678,0.0001,Ya,kuat
+﻿tahun,n,pearson_r,pearson_p,signifikan_pearson,kekuatan_pearson
+2020,27,-0.264,0.1828,Tidak,lemah
+2021,27,-0.388,0.0458,Ya,lemah
+2022,27,-0.415,0.0315,Ya,sedang
+2023,27,-0.578,0.0016,Ya,sedang
+2024,27,-0.528,0.0046,Ya,sedang
+2025,27,-0.653,0.0002,Ya,kuat

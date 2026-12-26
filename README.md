@@ -50,22 +50,19 @@ Hubungan IPM–P2 **selalu negatif dan cenderung menguat**: wilayah ber-IPM ting
 
 ## ✨ Fitur
 
-| | Komponen | Pertanyaan yang dijawab |
+Dashboard terdiri dari **tiga halaman**. Menu halaman dan filter ada di **sidebar** kiri, dan filternya berlaku di semua halaman.
+
+| Halaman | Isi | Pertanyaan yang dijawab |
 |---|---|---|
-| 📖 | **Pengantar & panduan baca** | Kartu di bagian atas: arti IPM dan P2 dalam bahasa sehari-hari, isi dashboard, dan ringkasan temuan utama |
-| 🧭 | **Ringkasan otomatis** | Kalimat kesimpulan yang ikut berubah sesuai tahun yang dipilih |
-| 🎛️ | **Filter tahun & kab/kota** | Tahun default **2025**; memilih wilayah akan menyorotnya di semua grafik |
-| 🔢 | **4 kartu KPI** | IPM, P2 (dengan arah perubahan, mis. `▲ +0.83 (Membaik)`), skor keterkaitan IPM–P2 (angka dengan badge "Kuat & berlawanan"), dan jumlah/status wilayah tertinggal. Definisi lengkap ada di ikon tooltip `?` |
-| 🗺️ | **Peta interaktif** | *Di mana wilayah yang tertinggal?* Warna bisa diganti: Status / IPM / P2 |
-| 🔵 | **Diagram sebar + garis tren** | *Apakah IPM tinggi beriringan dengan P2 rendah?* Ada kuadran dan rata-rata kab/kota |
-| ▶️ | **Animasi 2020–2025** | Lihat pergerakan tiap wilayah dari tahun ke tahun |
-| 📊 | **Keeratan hubungan IPM & kemiskinan** | *Seberapa erat hubungannya?* Ditampilkan sebagai label awam (mis. **Kuat & Berlawanan (Skor: -0.65)**) beserta penjelasan sehari-hari, plus grafik skor per tahun |
-| 📈 | **Tren IPM & P2** | *Apakah semua wilayah membaik?* Selalu menampilkan **semua tahun** |
-| 📋 | **Tabel peringkat** | Bisa diurutkan dan dicari, dengan bar, Δ berwarna, dan status |
-| 🏁 | **Kesimpulan & sorotan utama** | Tren umum, kesenjangan Kota vs Kabupaten, dan daftar wilayah prioritas pada tahun terpilih |
-| ℹ️ | **Catatan & sumber data** | Expander di paling bawah: peringatan *korelasi bukan sebab-akibat*, sumber data, dan metode |
-| ⬇️ | **Unduh CSV** | Data tahun yang sedang dipilih |
-| ✅ | **Cek data otomatis** | Peringatan jika jumlah baris ≠ 162 atau wilayah per tahun ≠ 27 |
+| 🧭 **Ringkasan** | Pengantar singkat, 3 kartu ringkasan (rata-rata IPM, rata-rata P2 beserta perubahannya dari tahun sebelumnya, dan jumlah wilayah Prioritas Utama), tren sejak 2020, sebaran status Kota vs Kabupaten, dan daftar wilayah Prioritas Utama | *Bagaimana kondisi umum pada tahun yang dipilih?* |
+| 🔵 **Analisis Hubungan** | Diagram sebar IPM–P2 dengan kuadran dan garis "arah umum", panel kekuatan hubungan ("skor kaitan" = korelasi Pearson) dengan bagian *Detail statistik*, dan grafik skor kaitan per tahun | *Apakah IPM tinggi beriringan dengan P2 rendah, dan apakah hubungannya berubah?* |
+| 🗺️ **Eksplorasi Wilayah** | Daftar wilayah yang P2-nya membaik dan memburuk sejak 2020, peta (warna bisa diganti: Status / IPM / P2), perkembangan satu wilayah dibanding rata-rata, tabel perbandingan 27 wilayah, kesimpulan, serta catatan definisi dan metode | *Wilayah mana yang membaik dan mana yang perlu perhatian?* |
+
+Fitur pendukung:
+
+- 🎛️ **Filter tahun & kab/kota** di sidebar. Tahun default **2025**. Memilih wilayah akan menyorotnya di grafik, peta, dan tabel.
+- 📋 **Tabel perbandingan** bisa dicari, diurutkan dengan klik judul kolom, disaring ke *Hanya Prioritas Utama*, dan diunduh sebagai CSV (data tahun yang dipilih).
+- ✅ **Cek data otomatis**: peringatan jika jumlah baris ≠ 162 atau wilayah per tahun ≠ 27.
 
 **Interaksi:** klik titik di peta, diagram sebar, atau garis tren untuk menyorot wilayah. Klik sekali lagi untuk membatalkan.
 
@@ -139,15 +136,15 @@ streamlit_ipm_p2/
 ├── README.md                           # Dokumen ini
 ├── .streamlit/config.toml              # Tema (opsional)
 ├── data/                               # Satu-satunya folder data (dipakai notebook dan dashboard)
-│   ├── bps-od_…indeks_pmbngnn_manusia…csv      # data mentah IPM (BPS/Open Data Jabar)
-│   ├── bps-od_…indeks_keparahan_kemiskinan…csv # data mentah P2
+│   ├── bps-od_…indeks_pmbngnn_manusia…csv      # data mentah IPM (BPS, dari Open Data Kab. Tasikmalaya)
+│   ├── bps-od_…indeks_keparahan_kemiskinan…csv # data mentah P2 (BPS, dari Open Data Jawa Barat)
 │   └── master_ipm_p2_jabar.csv         # data master (162 baris × 18 kolom), keluaran notebook
 └── notebook/
-    ├── pengolahan_data_ipm_p2.ipynb    # merge, EDA, prapemrosesan, korelasi, ekspor grafik
-    └── hasil/                          # grafik & tabel korelasi (dibuat ulang saat notebook dijalankan)
+    ├── pengolahan_data_ipm_p2.ipynb    # EDA, pembersihan, merge, korelasi, perubahan 2020–2025, ekspor grafik
+    └── hasil/                          # grafik & tabel hasil (dibuat ulang saat notebook dijalankan)
 ```
 
-> 📓 Notebook ada di folder `notebook/`. Untuk menjalankannya dari repo ini, ubah `DATA_DIR` menjadi `"../data"`.
+> 📓 Notebook ada di folder `notebook/` dan membaca data dari `../data` (path relatif), jadi bisa langsung dijalankan dari folder itu. Nomor subbab, tabel, dan gambar yang disebut di notebook mengikuti laporan KP.
 
 ---
 
@@ -192,6 +189,7 @@ Timpa `data/master_ipm_p2_jabar.csv` (18 kolom, hasil `notebook/pengolahan_data_
 |---|---|
 | **Rata-rata kab/kota** | Diambil dari kolom file: rata-rata **sederhana** 27 kab/kota, tidak dibobot jumlah penduduk. **Bukan angka resmi BPS** untuk Provinsi Jawa Barat. |
 | **Skor keterkaitan (korelasi Pearson, r)** | Korelasi Pearson antara IPM dan P2 dari 27 wilayah, dihitung **per tahun** |
+| **Signifikansi** | Nilai p dua sisi dari uji t dengan derajat bebas n − 2 (taraf 5%) |
 | **Garis tren** | Regresi linear P2 terhadap IPM per tahun (`numpy.polyfit`) |
 | **Kekuatan korelasi** | \|r\| < 0.2 sangat lemah · < 0.4 lemah · < 0.6 sedang · < 0.8 kuat · ≥ 0.8 sangat kuat |
 
@@ -225,8 +223,8 @@ STATUS_COLORS = { ... }      # warna tiap status wilayah
 |---|---|
 | Warna tema & latar | `.streamlit/config.toml` |
 | Gaya kartu, hero, font | blok `<style>` di awal `app.py` (isi dashboard: *Plus Jakarta Sans*; judul utama: *Fraunces* serif; variabel `FONT`) |
-| Teks pengantar & kesimpulan | blok "Pengantar & panduan baca" dan "Kesimpulan & sorotan utama" di `app.py` (angka dihitung otomatis dari data) |
-| Teks tooltip `?` pada kartu KPI | variabel `HELP_IPM`, `HELP_P2`, `HELP_R` |
+| Teks pengantar & kesimpulan | pengantar di fungsi `page_ringkasan()` dan bagian "Kesimpulan" di `page_eksplorasi()` dalam `app.py` (angka dihitung otomatis dari data) |
+| Teks tooltip `?` pada kartu ringkasan | argumen `help_` pada pemanggilan `kpi_card()` |
 | Batas status wilayah | `notebook/pengolahan_data_ipm_p2.ipynb` (kolom `status_wilayah`) |
 | Batas kekuatan korelasi | fungsi `strength()` |
 | Gaya peta dasar | `map=dict(style="carto-positron", ...)`; bisa diganti `"carto-darkmatter"` atau `"open-street-map"` |
@@ -262,7 +260,7 @@ Jumlah baris atau jumlah wilayah per tahun di CSV tidak sesuai harapan. Periksa 
 <details>
 <summary><b>Klik titik di grafik tidak menyorot wilayah</b></summary>
 
-Fitur ini butuh Streamlit 1.35 atau lebih baru. Jika tetap tidak berfungsi, gunakan menu **Kabupaten/kota** di bagian atas.
+Fitur ini butuh Streamlit 1.35 atau lebih baru. Jika tetap tidak berfungsi, gunakan menu **Kabupaten/kota** di sidebar.
 </details>
 
 ---
