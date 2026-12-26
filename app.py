@@ -24,7 +24,7 @@ st.set_page_config(
     initial_sidebar_state="auto",
 )
 
-# Data master dicari di folder `data/` (sejajar dengan folder dashboard dan notebook),
+# Data master dicari dulu di folder `dataset/` di luar folder aplikasi (kalau ada),
 # lalu di `data/` di dalam folder aplikasi (untuk deploy di Streamlit Cloud).
 _HERE = Path(__file__).resolve().parent
 _CANDIDATES = [
