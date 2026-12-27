@@ -968,7 +968,7 @@ def page_eksplorasi():
             f"""
 <div class="foot">
 <b>Sumber data.</b> BPS Provinsi Jawa Barat: Indeks Pembangunan Manusia (IPM) dan Indeks Keparahan Kemiskinan (P2) menurut kabupaten/kota,
-diolah menjadi file <i>master_ipm_p2_jabar.csv</i> ({len(df)} baris, {df['kode_kabupaten_kota'].nunique()} wilayah, {YEARS[0]}–{YEARS[-1]}).<br>
+diolah menjadi file <i>master_ipm_p2_jabar.csv</i> ({len(df)} baris, {df['kode_kabupaten_kota'].nunique()} wilayah, {YEARS[0]}–{YEARS[-1]}). Data IPM diakses melalui Open Data Kabupaten Tasikmalaya dan data P2 melalui Open Data Jawa Barat.<br>
 <b>IPM</b> mengukur capaian pembangunan manusia dari umur panjang dan hidup sehat, pengetahuan, serta standar hidup layak. Makin tinggi makin baik.<br>
 <b>P2</b> menggambarkan ketimpangan pengeluaran di antara penduduk miskin. Makin tinggi nilainya, makin parah kondisi kemiskinan.<br>
 <b>Rata-rata 27 kab/kota</b> adalah rata-rata sederhana (tidak dibobot jumlah penduduk), jadi <b>bukan angka resmi</b> IPM/P2 Provinsi Jawa Barat.<br>

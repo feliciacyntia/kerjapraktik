@@ -20,11 +20,11 @@
 
 ## 🎯 Tentang
 
-Dashboard ini menjawab tiga pertanyaan:
+Proyek ini menjawab tiga pertanyaan (sama dengan rumusan masalah di laporan):
 
-1. **Bagaimana kondisi dan tren** IPM dan P2 di setiap kabupaten/kota sejak 2020?
-2. **Wilayah mana yang tertinggal**, yaitu yang IPM-nya di bawah rata-rata *sekaligus* P2-nya di atas rata-rata?
-3. **Apakah IPM tinggi berhubungan dengan P2 rendah?** Jawabannya dilihat lewat korelasi yang dihitung langsung dari data.
+1. **Hubungan:** apakah wilayah dengan IPM lebih tinggi juga memiliki P2 lebih rendah, dan apakah polanya sama di kabupaten dan kota?
+2. **Perubahan:** apakah kenaikan IPM selama 2020–2025 diikuti penurunan P2 di setiap wilayah?
+3. **Prioritas:** wilayah mana yang perlu diprioritaskan berdasarkan IPM dan P2, dan bagaimana menyajikannya agar mudah ditelusuri?
 
 > **Cara membaca indikator**
 > 📈 **IPM**: makin **tinggi** makin baik (kesehatan, pendidikan, daya beli).
