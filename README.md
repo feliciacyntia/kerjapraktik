@@ -214,8 +214,8 @@ Semua pengaturan utama ada di bagian atas `app.py`:
 
 ```python
 DEFAULT_YEAR = 2025          # tahun yang dipilih saat aplikasi dibuka
-IPM_C = "#2563EB"            # warna IPM (biru)
-P2_C  = "#DC2626"            # warna P2 (merah)
+IPM_C = "#1F6391"            # warna IPM (biru)
+P2_C  = "#86507F"            # warna P2 (ungu)
 STATUS_COLORS = { ... }      # warna tiap status wilayah
 ```
 
