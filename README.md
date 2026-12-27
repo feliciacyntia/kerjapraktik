@@ -170,7 +170,7 @@ streamlit_ipm_p2/
 | `rank_p2` | Peringkat P2 (1 = paling parah) |
 | `ipm_rata2_kabkota`, `p2_rata2_kabkota` | Rata-rata sederhana 27 kab/kota pada tahun itu |
 | `ipm_rata2_kabkota_yoy`, `p2_rata2_kabkota_yoy` | Perubahan rata-rata kab/kota dari tahun sebelumnya (2025: IPM **+0,83**) |
-| `status_wilayah` | `Unggul` / `Waspada kemiskinan` / `Kejar IPM` / `Tertinggal ganda` (di dashboard, `Kejar IPM` ditampilkan sebagai **Berkembang** dan `Tertinggal ganda` sebagai **Prioritas Utama**; pada 2025 ada **11** wilayah Prioritas Utama) |
+| `status_wilayah` | `Unggul` / `Waspada kemiskinan` / `Berkembang` / `Prioritas Utama` (pada 2025 ada **11** wilayah Prioritas Utama) |
 | `koordinat` | `"lat,lon"` dalam satu teks; dipisah otomatis oleh aplikasi |
 
 </details>
@@ -199,8 +199,8 @@ Timpa `data/master_ipm_p2_jabar.csv` (18 kolom, hasil `notebook/pengolahan_data_
 |---|---|:---:|
 | **Unggul** | IPM ≥ rata-rata **dan** P2 ≤ rata-rata | 🟢 |
 | **Waspada kemiskinan** | IPM ≥ rata-rata **dan** P2 > rata-rata | 🟠 |
-| **Berkembang** *(di data: `Kejar IPM`)* | IPM < rata-rata **dan** P2 ≤ rata-rata | 🔵 |
-| **Prioritas Utama** *(di data: `Tertinggal ganda`)* | IPM < rata-rata **dan** P2 > rata-rata | 🔴 |
+| **Berkembang** | IPM < rata-rata **dan** P2 ≤ rata-rata | 🔵 |
+| **Prioritas Utama** | IPM < rata-rata **dan** P2 > rata-rata | 🔴 |
 
 > ⚠️ **Korelasi bukan sebab-akibat.** IPM dan P2 bisa sama-sama dipengaruhi faktor lain seperti urbanisasi, struktur ekonomi, atau akses layanan. Dengan hanya 27 wilayah, satu-dua wilayah ekstrem dapat menggeser nilai r.
 

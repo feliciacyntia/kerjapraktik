@@ -151,7 +151,7 @@ def load_data(src) -> pd.DataFrame:
     df["lon"] = pd.to_numeric(latlon[1], errors="coerce")
     df["tahun"] = df["tahun"].astype(int)
     df["tanggal"] = pd.to_datetime(df["tanggal"], format="%Y-%m-%d")
-    # status dihitung di dataset master; di sini hanya label tampilannya yang diganti
+    # status dihitung di dataset master; replace hanya untuk file data lama yang masih memakai nama status lama
     df["status"] = df["status_wilayah"].replace({"Tertinggal ganda": "Prioritas Utama", "Kejar IPM": "Berkembang"})
     df["nama_pendek"] = df["nama_label"].str.replace(r"^Kab\.\s*", "", regex=True).str.replace(r"^Kota\s+", "Kt. ", regex=True)
     return df
@@ -977,8 +977,7 @@ Signifikansi korelasi diuji dengan uji t (taraf 5%).<br>
 <b>Antarwilayah vs dalam wilayah.</b> Korelasi membandingkan wilayah satu dengan lainnya pada tahun yang sama. Ini tidak menunjukkan bahwa
 kenaikan IPM di suatu wilayah dari waktu ke waktu pasti diikuti penurunan P2 di wilayah itu.<br>
 <b>Warna.</b> Biru = IPM dan ungu = P2 (indikator). Hijau = lebih baik/membaik, merah bata = lebih buruk/memburuk. Kuning tua dan biru keabuan hanya untuk status Waspada kemiskinan dan Berkembang.<br>
-<b>Status wilayah</b>: {' · '.join(f'<i>{s}</i> = {STATUS_DESC[s]}' for s in STATUSES)}. Di file data, <i>Berkembang</i> tercatat sebagai
-"Kejar IPM" dan <i>Prioritas Utama</i> sebagai "Tertinggal ganda".<br>
+<b>Status wilayah</b>: {' · '.join(f'<i>{s}</i> = {STATUS_DESC[s]}' for s in STATUSES)}.<br>
 <b>Keterbatasan.</b> Korelasi bukan sebab-akibat. Dengan hanya {int(S.n)} wilayah, satu-dua wilayah ekstrem dapat menggeser skor.
 Periode {YEARS[0]}–{YEARS[-1]} juga mencakup masa pandemi dan pemulihannya. Titik peta adalah koordinat pusat perkiraan, bukan batas wilayah resmi.
 "Sekitar Jakarta dan Bandung" pada kalimat di bawah peta mencakup {", ".join(SEKITAR_JKT_BDG)}.<br>
